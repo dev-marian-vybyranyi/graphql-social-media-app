@@ -1,17 +1,22 @@
-const { ApolloServer, gql } = require("apollo-server");
+const { ApolloServer } = require("apollo-server");
 const { typeDefs } = require("./schema");
-
-const resolvers = {
-  Query: {
-    hello: () => "World",
-  },
-};
+const { Query } = require("./resolvers/Query");
+const { Category } = require("./resolvers/Category");
+const { Product } = require("./resolvers/Product");
+const { db } = require("./db");
 
 const server = new ApolloServer({
   typeDefs,
-  resolvers,
+  resolvers: {
+    Query,
+    Category,
+    Product,
+  },
+  context: {
+    db,
+  },
 });
 
 server.listen().then(({ url }) => {
-  console.log(`Server ready at ${url}`);
+  console.log("Server is up at " + url);
 });
