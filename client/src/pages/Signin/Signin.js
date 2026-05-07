@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { gql, useMutation } from "@apollo/client";
 import { Form } from "react-bootstrap";
-import Button from "@restart/ui/esm/Button";
+import Button from "@restart/ui/Button";
 
 const SIGNUP = gql`
   mutation Signup($email: String!, $password: String!) {
